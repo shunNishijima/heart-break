@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Heart Marks - 心が動いた瞬間</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fdfcfb;
+            --card: #ffffff;
+            --border: #eee9e4;
+            --text: #2c2825;
+            --text-secondary: #6b635b;
+            --text-muted: #a39a90;
+            --accent: #d4686a;
+            --accent-light: #fdf0f0;
+            --accent-dark: #c45557;
+            --novel: #7c9885;
+            --manga: #e6a04e;
+            --movie: #6b8cae;
+            --anime: #a07bc4;
+            --music: #d4686a;
+            --game: #5a9aa8;
+            --other: #8b8178;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1a1816;
+                --card: #262220;
+                --border: #3d3835;
+                --text: #f5f0eb;
+                --text-secondary: #a39a90;
+                --text-muted: #6b635b;
+                --accent: #e07577;
+                --accent-light: #3d2a2a;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 16px;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 24px 0 28px;
+        }
+
+        h1 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Stats */
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Add Button */
+        .add-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            background: var(--accent);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            transition: all 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Filter */
+        .filter-section {
+            margin-bottom: 20px;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .filter-chip {
+            padding: 8px 14px;
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--accent);
+        }
+
+        .filter-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .filter-chip .icon {
+            font-size: 14px;
+        }
+
+        /* Search */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 14px;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-box svg {
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            flex: 1;
+            font-size: 15px;
+            font-family: inherit;
+            background: none;
+            border: none;
+            color: var(--text);
+            outline: none;
+        }
+
+        /* Moments List */
+        .moments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Moment Card */
+        .moment-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .moment-header {
+            padding: 18px 18px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .moment-type-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .moment-type-icon.novel { background: rgba(124, 152, 133, 0.15); }
+        .moment-type-icon.manga { background: rgba(230, 160, 78, 0.15); }
+        .moment-type-icon.movie { background: rgba(107, 140, 174, 0.15); }
+        .moment-type-icon.anime { background: rgba(160, 123, 196, 0.15); }
+        .moment-type-icon.music { background: rgba(212, 104, 106, 0.15); }
+        .moment-type-icon.game { background: rgba(90, 154, 168, 0.15); }
+        .moment-type-icon.other { background: rgba(139, 129, 120, 0.15); }
+
+        .moment-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .moment-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .moment-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .moment-type-label {
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .moment-type-label.novel { background: rgba(124, 152, 133, 0.15); color: var(--novel); }
+        .moment-type-label.manga { background: rgba(230, 160, 78, 0.15); color: var(--manga); }
+        .moment-type-label.movie { background: rgba(107, 140, 174, 0.15); color: var(--movie); }
+        .moment-type-label.anime { background: rgba(160, 123, 196, 0.15); color: var(--anime); }
+        .moment-type-label.music { background: rgba(212, 104, 106, 0.15); color: var(--music); }
+        .moment-type-label.game { background: rgba(90, 154, 168, 0.15); color: var(--game); }
+        .moment-type-label.other { background: rgba(139, 129, 120, 0.15); color: var(--other); }
+
+        .moment-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .moment-action-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--bg);
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.2s;
+        }
+
+        .moment-card:hover .moment-action-btn {
+            opacity: 1;
+        }
+
+        .moment-action-btn:hover {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .moment-action-btn.delete:hover {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        /* Moment Content */
+        .moment-content {
+            padding: 16px 18px 18px;
+        }
+
+        .moment-note {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .moment-note::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            bottom: 4px;
+            width: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+            opacity: 0.4;
+        }
+
+        .moment-quote {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 15px;
+            font-style: italic;
+            color: var(--text);
+            background: var(--bg);
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-top: 12px;
+            position: relative;
+        }
+
+        .moment-quote::before {
+            content: '"';
+            font-size: 32px;
+            color: var(--accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 4px;
+            left: 10px;
+        }
+
+        .moment-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .moment-tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            background: var(--bg);
+            border-radius: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+
+        .empty-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--card);
+            border-radius: 24px 24px 0 0;
+            padding: 24px;
+            width: 100%;
+            max-width: 540px;
+            max-height: 92vh;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal {
+            transform: translateY(0);
+        }
+
+        .modal-handle {
+            width: 40px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin: 0 auto 20px;
+        }
+
+        .modal-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-family: inherit;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        /* Type Selector */
+        .type-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .type-option {
+            padding: 12px 8px;
+            font-size: 12px;
+            font-family: inherit;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .type-option:hover {
+            border-color: var(--accent);
+        }
+
+        .type-option.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .type-option .icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .modal-btn.cancel {
+            background: var(--bg);
+            color: var(--text-secondary);
+        }
+
+        .modal-btn.confirm {
+            background: var(--accent);
+            color: white;
+        }
+
+        .modal-btn.danger {
+            background: #ef4444;
+            color: white;
+            flex: 0.5;
+        }
+
+        /* Emotion Selector */
+        .emotion-selector {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .emotion-option {
+            padding: 8px 14px;
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .emotion-option:hover {
+            border-color: var(--accent);
+        }
+
+        .emotion-option.selected {
+            background: var(--accent-light);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💕 Heart Marks</h1>
+            <p class="subtitle">心が動いた瞬間を記録する</p>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-section">
+            <div class="stat">
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-label">記録</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="thisMonthCount">0</div>
+                <div class="stat-label">今月</div>
+            </div>
+        </div>
+
+        <!-- Add Button -->
+        <button class="add-btn" onclick="showModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            感動を記録する
+        </button>
+
+        <!-- Search -->
+        <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="作品名やメモで検索...">
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-section">
+            <div class="filter-row" id="filterRow">
+                <button class="filter-chip active" data-filter="all">すべて</button>
+                <button class="filter-chip" data-filter="novel"><span class="icon">📚</span>小説</button>
+                <button class="filter-chip" data-filter="manga"><span class="icon">📖</span>漫画</button>
+                <button class="filter-chip" data-filter="movie"><span class="icon">🎬</span>映画</button>
+                <button class="filter-chip" data-filter="anime"><span class="icon">✨</span>アニメ</button>
+                <button class="filter-chip" data-filter="music"><span class="icon">🎵</span>音楽</button>
+                <button class="filter-chip" data-filter="game"><span class="icon">🎮</span>ゲーム</button>
+                <button class="filter-chip" data-filter="other"><span class="icon">💭</span>その他</button>
+            </div>
+        </div>
+
+        <!-- Moments List -->
+        <div class="moments-list" id="momentsList"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <h2 class="modal-title" id="modalTitle">感動を記録する</h2>
+
+            <div class="form-group">
+                <label class="form-label">作品の種類</label>
+                <div class="type-selector" id="typeSelector">
+                    <button class="type-option selected" data-type="novel">
+                        <div class="icon">📚</div>
+                        小説
+                    </button>
+                    <button class="type-option" data-type="manga">
+                        <div class="icon">📖</div>
+                        漫画
+                    </button>
+                    <button class="type-option" data-type="movie">
+                        <div class="icon">🎬</div>
+                        映画
+                    </button>
+                    <button class="type-option" data-type="anime">
+                        <div class="icon">✨</div>
+                        アニメ
+                    </button>
+                    <button class="type-option" data-type="music">
+                        <div class="icon">🎵</div>
+                        音楽
+                    </button>
+                    <button class="type-option" data-type="game">
+                        <div class="icon">🎮</div>
+                        ゲーム
+                    </button>
+                    <button class="type-option" data-type="other">
+                        <div class="icon">💭</div>
+                        その他
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">作品名</label>
+                <input type="text" class="form-input" id="titleInput" placeholder="例: 君の名は。">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">作者・監督（任意）</label>
+                <input type="text" class="form-input" id="creatorInput" placeholder="例: 新海誠">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">心が動いたポイント</label>
+                <textarea class="form-input form-textarea" id="noteInput" placeholder="どんなシーンで、どう感じましたか？"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">印象的なセリフ・歌詞（任意）</label>
+                <textarea class="form-input form-textarea" id="quoteInput" placeholder="心に残った言葉があれば..." style="min-height: 70px;"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">どんな感情？</label>
+                <div class="emotion-selector" id="emotionSelector">
+                    <button class="emotion-option" data-emotion="moved">😢 感動</button>
+                    <button class="emotion-option" data-emotion="inspired">✨ 刺激</button>
+                    <button class="emotion-option" data-emotion="happy">😊 幸福</button>
+                    <button class="emotion-option" data-emotion="excited">🔥 興奮</button>
+                    <button class="emotion-option" data-emotion="nostalgic">🌅 懐古</button>
+                    <button class="emotion-option" data-emotion="peaceful">🌿 穏やか</button>
+                    <button class="emotion-option" data-emotion="thoughtful">🤔 考えさせられる</button>
+                </div>
+            </div>
+
+            <div class="modal-actions" id="modalActions">
+                <button class="modal-btn cancel" onclick="hideModal()">キャンセル</button>
+                <button class="modal-btn confirm" onclick="saveMoment()">記録する</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'heart_marks_data';
+
+        const TYPE_INFO = {
+            novel: { icon: '📚', label: '小説' },
+            manga: { icon: '📖', label: '漫画' },
+            movie: { icon: '🎬', label: '映画' },
+            anime: { icon: '✨', label: 'アニメ' },
+            music: { icon: '🎵', label: '音楽' },
+            game: { icon: '🎮', label: 'ゲーム' },
+            other: { icon: '💭', label: 'その他' }
+        };
+
+        const EMOTION_INFO = {
+            moved: '😢 感動',
+            inspired: '✨ 刺激',
+            happy: '😊 幸福',
+            excited: '🔥 興奮',
+            nostalgic: '🌅 懐古',
+            peaceful: '🌿 穏やか',
+            thoughtful: '🤔 考えさせられる'
+        };
+
+        let data = loadData();
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let editingId = null;
+        let selectedType = 'novel';
+        let selectedEmotions = [];
+
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) return JSON.parse(saved);
+            return { moments: [] };
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // Modal
+        function showModal(id = null) {
+            editingId = id;
+            const title = document.getElementById('modalTitle');
+            const actions = document.getElementById('modalActions');
+
+            if (id) {
+                const moment = data.moments.find(m => m.id === id);
+                if (moment) {
+                    title.textContent = '編集';
+                    document.getElementById('titleInput').value = moment.title;
+                    document.getElementById('creatorInput').value = moment.creator || '';
+                    document.getElementById('noteInput').value = moment.note;
+                    document.getElementById('quoteInput').value = moment.quote || '';
+                    selectType(moment.type);
+                    selectedEmotions = moment.emotions || [];
+                    updateEmotionUI();
+                    actions.innerHTML = `
+                        <button class="modal-btn danger" onclick="deleteMoment()">削除</button>
+                        <button class="modal-btn cancel" onclick="hideModal()">キャンセル</button>
+                        <button class="modal-btn confirm" onclick="saveMoment()">保存</button>
+                    `;
+                }
+            } else {
+                title.textContent = '感動を記録する';
+                document.getElementById('titleInput').value = '';
+                document.getElementById('creatorInput').value = '';
+                document.getElementById('noteInput').value = '';
+                document.getElementById('quoteInput').value = '';
+                selectType('novel');
+                selectedEmotions = [];
+                updateEmotionUI();
+                actions.innerHTML = `
+                    <button class="modal-btn cancel" onclick="hideModal()">キャンセル</button>
+                    <button class="modal-btn confirm" onclick="saveMoment()">記録する</button>
+                `;
+            }
+
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function hideModal() {
+            document.getElementById('modal').classList.remove('show');
+            editingId = null;
+        }
+
+        function selectType(type) {
+            selectedType = type;
+            document.querySelectorAll('.type-option').forEach(opt => {
+                opt.classList.toggle('selected', opt.dataset.type === type);
+            });
+        }
+
+        function toggleEmotion(emotion) {
+            const index = selectedEmotions.indexOf(emotion);
+            if (index === -1) {
+                selectedEmotions.push(emotion);
+            } else {
+                selectedEmotions.splice(index, 1);
+            }
+            updateEmotionUI();
+        }
+
+        function updateEmotionUI() {
+            document.querySelectorAll('.emotion-option').forEach(opt => {
+                opt.classList.toggle('selected', selectedEmotions.includes(opt.dataset.emotion));
+            });
+        }
+
+        function saveMoment() {
+            const title = document.getElementById('titleInput').value.trim();
+            const note = document.getElementById('noteInput').value.trim();
+            if (!title || !note) return;
+
+            const moment = {
+                id: editingId || generateId(),
+                type: selectedType,
+                title: title,
+                creator: document.getElementById('creatorInput').value.trim(),
+                note: note,
+                quote: document.getElementById('quoteInput').value.trim(),
+                emotions: selectedEmotions,
+                createdAt: editingId 
+                    ? (data.moments.find(m => m.id === editingId)?.createdAt || new Date().toISOString())
+                    : new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            if (editingId) {
+                const index = data.moments.findIndex(m => m.id === editingId);
+                if (index !== -1) data.moments[index] = moment;
+            } else {
+                data.moments.unshift(moment);
+            }
+
+            saveData();
+            render();
+            hideModal();
+        }
+
+        function deleteMoment() {
+            if (!confirm('この記録を削除しますか？')) return;
+            data.moments = data.moments.filter(m => m.id !== editingId);
+            saveData();
+            render();
+            hideModal();
+        }
+
+        // Filter & Search
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.filter === filter);
+            });
+            render();
+        }
+
+        function handleSearch(query) {
+            searchQuery = query.toLowerCase();
+            render();
+        }
+
+        // Stats
+        function updateStats() {
+            const total = data.moments.length;
+            
+            const thisMonth = new Date();
+            thisMonth.setDate(1);
+            thisMonth.setHours(0, 0, 0, 0);
+            const thisMonthCount = data.moments.filter(m => new Date(m.createdAt) >= thisMonth).length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('thisMonthCount').textContent = thisMonthCount;
+        }
+
+        // Render
+        function render() {
+            updateStats();
+            renderMoments();
+        }
+
+        function renderMoments() {
+            const container = document.getElementById('momentsList');
+            
+            let filtered = data.moments;
+
+            // Filter by type
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(m => m.type === currentFilter);
+            }
+
+            // Search
+            if (searchQuery) {
+                filtered = filtered.filter(m => 
+                    m.title.toLowerCase().includes(searchQuery) ||
+                    m.note.toLowerCase().includes(searchQuery) ||
+                    (m.creator && m.creator.toLowerCase().includes(searchQuery)) ||
+                    (m.quote && m.quote.toLowerCase().includes(searchQuery))
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">💭</div>
+                        <div class="empty-title">${searchQuery ? '見つかりませんでした' : 'まだ記録がありません'}</div>
+                        <p class="empty-text">${searchQuery ? '別のキーワードで検索してみてください' : '心が動いた瞬間を記録しましょう'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(moment => {
+                const typeInfo = TYPE_INFO[moment.type];
+                const emotionTags = (moment.emotions || []).map(e => 
+                    `<span class="moment-tag">${EMOTION_INFO[e]}</span>`
+                ).join('');
+
+                return `
+                    <div class="moment-card" data-id="${moment.id}">
+                        <div class="moment-header">
+                            <div class="moment-type-icon ${moment.type}">${typeInfo.icon}</div>
+                            <div class="moment-info">
+                                <div class="moment-title">${escapeHtml(moment.title)}</div>
+                                <div class="moment-meta">
+                                    <span class="moment-type-label ${moment.type}">${typeInfo.label}</span>
+                                    ${moment.creator ? `<span>${escapeHtml(moment.creator)}</span>` : ''}
+                                    <span>${formatDate(moment.createdAt)}</span>
+                                </div>
+                            </div>
+                            <div class="moment-actions">
+                                <button class="moment-action-btn" onclick="showModal('${moment.id}')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="moment-content">
+                            <div class="moment-note">${escapeHtml(moment.note)}</div>
+                            ${moment.quote ? `<div class="moment-quote">${escapeHtml(moment.quote)}</div>` : ''}
+                            ${emotionTags ? `<div class="moment-tags">${emotionTags}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.type-option').forEach(opt => {
+            opt.addEventListener('click', () => selectType(opt.dataset.type));
+        });
+
+        document.querySelectorAll('.emotion-option').forEach(opt => {
+            opt.addEventListener('click', () => toggleEmotion(opt.dataset.emotion));
+        });
+
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => setFilter(chip.dataset.filter));
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            handleSearch(e.target.value);
+        });
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                hideModal();
+            }
+        });
+
+        // Init
+        render();
+    </script>
+</body>
+</html>
